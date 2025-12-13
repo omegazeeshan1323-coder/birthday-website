@@ -1118,3 +1118,22 @@ footer {
         min-height: 400px;
     }
 }
+
+/* --- Envelope Interaction Styles --- */
+#envelope {
+    transition: transform 0.3s;
+}
+
+#envelope.open .envelope-flap {
+    transform: rotateX(180deg);
+    z-index: 1;
+}
+
+#envelope.open .letter-content {
+    transform: translateY(-120px);
+    /* Slide Up */
+    opacity: 1;
+    z-index: 5;
+    /* On top of envelope */
+    transition: transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) 0.3s, opacity 0.3s ease 0.3s;
+}

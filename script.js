@@ -128,6 +128,24 @@ musicBtn.addEventListener('click', () => {
     isPlaying = !isPlaying;
 });
 
+// Try Autoplay Logic
+window.addEventListener('load', () => {
+    music.play().then(() => {
+        // Autoplay worked
+        isPlaying = true;
+        musicBtn.innerText = '⏸️ Pause Music';
+    }).catch(() => {
+        // Autoplay blocked - wait for interaction
+        const playOnInteract = () => {
+            music.play();
+            isPlaying = true;
+            musicBtn.innerText = '⏸️ Pause Music';
+            document.removeEventListener('click', playOnInteract);
+        };
+        document.addEventListener('click', playOnInteract);
+    });
+});
+
 // Duplicate lines removed
 
 // Theme Switcher Logic
@@ -686,4 +704,30 @@ if (compassBtn) {
             alert("Geolocation is not supported by this browser.");
         }
     });
+}
+
+// 5. Envelope Interaction (Click & Swipe)
+const envelope = document.getElementById('envelope');
+if (envelope) {
+    // Click to Open
+    envelope.addEventListener('click', () => {
+        envelope.classList.toggle('open');
+        vibrate(50);
+    });
+
+    // Simple Swipe Detection
+    let touchStartY = 0;
+    envelope.addEventListener('touchstart', e => {
+        touchStartY = e.changedTouches[0].screenY;
+    }, { passive: true });
+
+    envelope.addEventListener('touchend', e => {
+        let touchEndY = e.changedTouches[0].screenY;
+        if (touchStartY - touchEndY > 50) { // Swipe Up
+            envelope.classList.add('open');
+            vibrate(50);
+        } else if (touchEndY - touchStartY > 50) { // Swipe Down
+            envelope.classList.remove('open');
+        }
+    }, { passive: true });
 }
