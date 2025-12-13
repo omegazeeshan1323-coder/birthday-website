@@ -680,14 +680,22 @@ if (compassBtn) {
                 }
 
             }, error => {
-                alert("Please enable Location Services to find the secret spot! 🌍");
-                compassStatus.innerText = "Location access denied.";
-            });
+                alert(`GPS Error: ${error.message} (Make sure Location is ON)`);
+                compassStatus.innerText = "Location access denied/failed.";
+            }, { enableHighAccuracy: true }); // Request high accuracy
         } else {
             alert("Geolocation is not supported by this browser.");
         }
     });
 }
+
+// Sensor Check
+let sensorCheckTimeout;
+window.addEventListener('deviceorientation', (e) => {
+    if (e.alpha !== null || e.webkitCompassHeading !== null) {
+        clearTimeout(sensorCheckTimeout);
+    }
+});
 
 // 5. Envelope Interaction (Click & Swipe)
 const envelope = document.getElementById('envelope');

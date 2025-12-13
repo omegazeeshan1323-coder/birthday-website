@@ -1137,3 +1137,16 @@ footer {
     /* On top of envelope */
     transition: transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) 0.3s, opacity 0.3s ease 0.3s;
 }
+
+.letter-card {
+    background: rgba(255, 255, 255, 0.95) !important;
+    /* Make sure it looks like paper */
+    color: #2D283E !important;
+    /* Dark text for readability */
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.letter-text {
+    color: #2D283E !important;
+    font-weight: 500;
+}
