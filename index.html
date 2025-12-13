@@ -337,16 +337,21 @@
 
 
     <!-- Love Compass -->
-    <section id="compass-section" class="section">
-        <h2 class="section-title">Love Compass 🧭</h2>
-        <div class="glass-card compass-card">
-            <p style="margin-bottom: 1rem;">Rotate your phone to find the secret direction... ❤️</p>
-            <div id="compass-container">
-                <div id="compass-needle">📍</div>
-                <div id="compass-glow"></div>
+    <!-- Floating Lanterns -->
+    <section id="lanterns-section" class="section">
+        <h2 class="section-title">Light a Lantern 🏮</h2>
+        <div class="glass-card compass-card"
+            style="background: linear-gradient(to bottom, #0f0c29, #302b63, #24243e); overflow: visible; min-height: 400px; position: relative;">
+            <p style="margin-bottom: 1rem; color: #FFF; z-index: 10; position: relative;">Make a wish and let it
+                float... ✨</p>
+
+            <div id="lantern-sky"
+                style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; overflow: hidden; border-radius: 15px;">
+                <!-- JS will inject lanterns here -->
             </div>
-            <button id="start-compass" class="btn">Start Compass 🧭</button>
-            <p id="compass-status" class="hidden">Searching for love signal...</p>
+
+            <button id="release-lantern-btn" class="btn"
+                style="z-index: 10; position: relative; margin-top: auto;">Release Lantern 🧡</button>
         </div>
     </section>
 

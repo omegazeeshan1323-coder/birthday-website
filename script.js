@@ -393,10 +393,21 @@ if (typeof flatpickr !== 'undefined') {
 // ------ Mobile "Wow" Features ------
 
 // Helper: Haptic Feedback
+// Helper: Haptic Feedback (with Visual Fallback)
 function vibrate(ms = 50) {
+    // 1. Try Native Vibration (Android)
     if (navigator.vibrate) {
         try { navigator.vibrate(ms); } catch (e) { }
     }
+
+    // 2. Visual Shake (iOS/Desktop) - Adds "impact" feel
+    document.body.classList.remove('haptic-active');
+    void document.body.offsetWidth; // Trigger reflow
+    document.body.classList.add('haptic-active');
+
+    setTimeout(() => {
+        document.body.classList.remove('haptic-active');
+    }, ms > 200 ? 200 : ms);
 }
 
 // 1. Digital Gift Box
@@ -584,118 +595,39 @@ if (blowCandleBtn) {
     });
 }
 
-// 4. Love Compass (Haptic Game)
-const compassBtn = document.getElementById('start-compass');
-const compassNeedle = document.getElementById('compass-needle');
-const compassContainer = document.getElementById('compass-container');
-const compassStatus = document.getElementById('compass-status');
+// 4. Floating Lanterns Logic
+const lanternBtn = document.getElementById('release-lantern-btn');
+const lanternSky = document.getElementById('lantern-sky');
 
-// Target Location: Gateway School (12.81078, 80.23398)
-const targetLat = 12.81078043575563;
-const targetLon = 80.23398256123376;
-let targetHeading = 0; // Will be calculated based on GPS
-const tolerance = 20; // Degrees +/-
-
-// Helper: Calculate Bearing between two GPS points
-function calculateBearing(startLat, startLng, destLat, destLng) {
-    const y = Math.sin(destLng - startLng) * Math.cos(destLat);
-    const x = Math.cos(startLat) * Math.sin(destLat) -
-        Math.sin(startLat) * Math.cos(destLat) * Math.cos(destLng - startLng);
-    const brng = Math.atan2(y, x);
-    return (brng * 180 / Math.PI + 360) % 360; // Degrees
-}
-
-function handleOrientation(event) {
-    // alpha: rotation around z-axis (compass direction)
-    let heading = 0;
-
-    if (event.webkitCompassHeading) {
-        // iOS
-        heading = event.webkitCompassHeading;
-    } else {
-        // Android / Non-iOS
-        if (event.alpha !== null) {
-            heading = 360 - event.alpha;
-        }
-    }
-
-    // Needle Rotation = Target - Heading
-    const needleRotation = targetHeading - heading;
-    compassNeedle.style.transform = `rotate(${needleRotation}deg)`;
-
-    // Check if close to target
-    const diff = Math.abs(heading - targetHeading);
-    const normalizedDiff = diff > 180 ? 360 - diff : diff;
-
-    if (normalizedDiff < tolerance) {
-        if (!compassContainer.classList.contains('found-love')) {
-            compassContainer.classList.add('found-love');
-            compassStatus.innerHTML = "Yayay! <b>Gateway School</b> was the first place we met! ❤️🏫";
-            vibrate([200, 100, 200, 100, 500]);
-            confetti({ origin: { y: 0.5 } });
-        }
-    } else {
-        compassContainer.classList.remove('found-love');
-        compassStatus.innerText = "Keep rotating... Finding our spot 🧭";
-    }
-}
-
-if (compassBtn) {
-    compassBtn.addEventListener('click', () => {
-        compassStatus.style.display = 'block';
-        compassStatus.innerText = "Getting location...";
-
-        // 1. Get User Location first
-        if (navigator.geolocation) {
-            navigator.geolocation.getCurrentPosition(position => {
-                const userLat = position.coords.latitude;
-                const userLon = position.coords.longitude;
-
-                // 2. Calculate Bearing to Target
-                // Convert to Radians for calc
-                const toRad = deg => deg * Math.PI / 180;
-                targetHeading = calculateBearing(
-                    toRad(userLat), toRad(userLon),
-                    toRad(targetLat), toRad(targetLon)
-                );
-
-                console.log("Target Heading:", targetHeading);
-                compassStatus.innerText = "Location Found! Rotate phone...";
-
-                // 3. Request Orientation Permission (iOS)
-                if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') {
-                    DeviceOrientationEvent.requestPermission()
-                        .then(permissionState => {
-                            if (permissionState === 'granted') {
-                                window.addEventListener('deviceorientation', handleOrientation);
-                                compassBtn.style.display = 'none';
-                            } else {
-                                alert("Compass needs orientation permission!");
-                            }
-                        })
-                        .catch(console.error);
-                } else {
-                    window.addEventListener('deviceorientation', handleOrientation);
-                    compassBtn.style.display = 'none';
-                }
-
-            }, error => {
-                alert(`GPS Error: ${error.message} (Make sure Location is ON)`);
-                compassStatus.innerText = "Location access denied/failed.";
-            }, { enableHighAccuracy: true }); // Request high accuracy
-        } else {
-            alert("Geolocation is not supported by this browser.");
-        }
+if (lanternBtn && lanternSky) {
+    lanternBtn.addEventListener('click', () => {
+        createLantern();
+        vibrate(30);
     });
-}
 
-// Sensor Check
-let sensorCheckTimeout;
-window.addEventListener('deviceorientation', (e) => {
-    if (e.alpha !== null || e.webkitCompassHeading !== null) {
-        clearTimeout(sensorCheckTimeout);
+    function createLantern() {
+        const lantern = document.createElement('div');
+        lantern.classList.add('lantern');
+
+        // Random Horizontal Position
+        const randomX = Math.random() * 90; // 0% to 90%
+        lantern.style.left = randomX + '%';
+
+        // Start near bottom
+        lantern.style.bottom = '-50px';
+
+        // Random Float Duration (slow/fast)
+        const duration = Math.random() * 3 + 4; // 4s to 7s
+        lantern.style.animationDuration = duration + 's';
+
+        lanternSky.appendChild(lantern);
+
+        // Cleanup after animation
+        setTimeout(() => {
+            lantern.remove();
+        }, duration * 1000);
     }
-});
+}
 
 // 5. Envelope Interaction (Click & Swipe)
 const envelope = document.getElementById('envelope');

@@ -1150,3 +1150,48 @@ footer {
     color: #2D283E !important;
     font-weight: 500;
 }
+
+/* --- Floating Lanterns --- */
+.lantern {
+    position: absolute;
+    width: 30px;
+    height: 45px;
+    background: linear-gradient(to bottom, #ff9966, #ff5e62);
+    border-radius: 5px 5px 15px 15px;
+    box-shadow: 0 0 20px #ff9966, 0 0 40px #ff5e62;
+    /* Glowing effect */
+    opacity: 0.9;
+    animation: floatUp linear forwards;
+}
+
+/* Lantern Light (Core) */
+.lantern::after {
+    content: '';
+    position: absolute;
+    bottom: 5px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 10px;
+    height: 10px;
+    background: white;
+    border-radius: 50%;
+    box-shadow: 0 0 10px #fff;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) scale(0.5) rotate(0deg);
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 1;
+        transform: translateY(-20px) scale(0.8) rotate(2deg);
+    }
+
+    100% {
+        transform: translateY(-500px) scale(1) rotate(-5deg);
+        /* Float way up */
+        opacity: 0;
+    }
+}
