@@ -79,25 +79,8 @@ if (confettiBtn) {
 }
 
 // Scroll Animation
-const observerOptions = {
-    threshold: 0.1
-};
-
-const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
-            observer.unobserve(entry.target);
-        }
-    });
-}, observerOptions);
-
-document.querySelectorAll('.timeline-item, .gallery-item').forEach(el => {
-    el.style.opacity = '0';
-    el.style.transform = 'translateY(20px)';
-    el.style.transition = 'opacity 0.6s ease-out, transform 0.6s ease-out';
-    observer.observe(el);
-});
+// Scroll Animation (Observer Removed for stability)
+// Content will be visible by default.
 
 // Add visible class style dynamically or in CSS? Added inline logic above, but let's make sure CSS handles the 'visible' state if we used a class. 
 // Actually, let's just add the interaction logic here to modify styles directly for simplicity, or add a class.
