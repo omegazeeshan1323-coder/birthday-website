@@ -19,11 +19,11 @@ document.addEventListener('keypress', (e) => {
 });
 
 function handleLogin() {
-    const id = document.getElementById('login-id').value.trim().toLowerCase();
+    // const id = document.getElementById('login-id').value.trim().toLowerCase();
     const pass = document.getElementById('login-pass').value.trim().toLowerCase();
 
     // Check Credentials
-    if (id === 'zahira' && pass === 'zahira') {
+    if (pass === 'sana') {
         // Success
         loginMsg.innerText = "Welcome, my love... ❤️";
         loginMsg.style.color = "#4caf50"; // Green
