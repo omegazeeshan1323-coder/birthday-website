@@ -23,7 +23,7 @@ function handleLogin() {
     const pass = document.getElementById('login-pass').value.trim().toLowerCase();
 
     // Check Credentials
-    if (pass === 'sana') {
+    if (pass === 'zahira') {
         // Success
         loginMsg.innerText = "Welcome, my love... ❤️";
         loginMsg.style.color = "#4caf50"; // Green
