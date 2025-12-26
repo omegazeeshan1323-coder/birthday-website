@@ -28,7 +28,7 @@ git push -u origin main --force
 3.  You should see your `birthday-surprise` repo (even though it's private). Click **Import**.
 4.  Click **Deploy**.
 
-🎉 **Done!** Vercel will give you a live link (e.g., `birthday-surprise.vercel.app`) to share with her, but your code remains hidden in your private GitHub!
+🎉 **Done!** Vercel will give you a live link (e.g., `gourivarsha-zvrz.vercel.app`) to share with her, but your code remains hidden in your private GitHub!
 
 ## 🔄 How to Update the Website Later
 Whenever you (or I) make changes to the code, just run this to update the live site:

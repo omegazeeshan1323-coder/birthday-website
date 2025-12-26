@@ -15,446 +15,464 @@
 </head>
 
 <body>
-    <div class="background-animation"></div>
-    <div id="cursor-trail"></div>
-
-    <!-- Digital Gift Box Modal -->
-    <div id="gift-modal" class="modal-overlay">
-        <div class="gift-box-container" id="gift-box">
-            <div class="gift-lid"></div>
-            <div class="gift-body"></div>
-            <div class="gift-text">Tap to Open for You ❤️</div>
+    <div id="login-overlay">
+        <div class="login-card">
+            <h1 class="login-title">Happy Birthday!</h1>
+            <p style="margin-bottom: 2rem; color:white;">Please enter the magic words ✨</p>
+            <div class="login-form">
+                <input type="text" id="login-id" class="login-input" placeholder="Who are you? (User ID)">
+                <input type="password" id="login-pass" class="login-input" placeholder="Secret Password">
+                <button id="login-btn" class="login-btn">Unlock ❤️</button>
+                <div id="login-msg" class="error-msg"></div>
+            </div>
         </div>
     </div>
 
-    <div class="music-controls">
-        <button id="music-toggle" class="music-btn">🎵 Play Music</button>
-    </div>
+    <div class="main-content">
+        <div class="background-animation"></div>
+        <div id="cursor-trail"></div>
 
-    <!-- Left Side Theme Switcher -->
-    <div class="theme-sidebar">
-        <div class="theme-option" title="Midnight Rose (Romantic)" onclick="setTheme('midnightRose')">
-            <div class="color-dot" style="background:#1A1625; border:1px solid #B76E79;"></div>
-            <span class="theme-label">Rose 🌹</span>
-        </div>
-        <div class="theme-option" title="Forest Cabin (Earthy)" onclick="setTheme('forestCabin')">
-            <div class="color-dot" style="background:#1B211A; border:1px solid #8BAE66;"></div>
-            <span class="theme-label">Forest 🌲</span>
-        </div>
-        <div class="theme-option" title="Night Sky (Clean)" onclick="setTheme('nightSky')">
-            <div class="color-dot" style="background:#121212; border:1px solid #76ABAE;"></div>
-            <span class="theme-label">Sky 🌌</span>
-        </div>
-    </div>
-    <audio id="bg-music" loop autoplay>
-        <source src="music/be_my_baby.mp3" type="audio/mpeg">
-        Your browser does not support the audio element.
-    </audio>
-
-
-
-    <header class="hero">
-        <div class="glass-card">
-            <h1 class="title">Happy Birthday!</h1>
-            <p class="subtitle">Celebrating almost 3 beautiful years together</p>
-            <div id="countdown" class="countdown">
-                <div class="time-unit">
-                    <span id="days">00</span>
-                    <label>Days</label>
-                </div>
-                <div class="time-unit">
-                    <span id="hours">00</span>
-                    <label>Hours</label>
-                </div>
-                <div class="time-unit">
-                    <span id="minutes">00</span>
-                    <label>Minutes</label>
-                </div>
-                <div class="time-unit">
-                    <span id="seconds">00</span>
-                    <label>Seconds</label>
-                </div>
-            </div>
-            <p class="date-target">January 3rd</p>
-        </div>
-    </header>
-
-    <section id="timeline" class="section">
-        <h2 class="section-title">Our Journey</h2>
-        <div class="timeline-container">
-            <div class="timeline-item left">
-                <div class="content">
-                    <h3>Year 1</h3>
-                    <p>Where it all began. Our first date in D block terrace, shy smiles over our first kiss in hira
-                        bathroom, and
-                        finding our favorite
-                        spot (staircase 😉) .</p>
-                </div>
-            </div>
-            <div class="timeline-item right">
-                <div class="content">
-                    <h3>Year 2</h3>
-                    <p>Growing closer. Long drives in the MG Hector, discovering new places like sober social and gst
-                        food street, and Mani's Dum Biryani
-                        feasts, MCD suprises, Bask and more and more.</p>
-                </div>
-            </div>
-            <div class="timeline-item left">
-                <div class="content">
-                    <h3>Almost Year 3</h3>
-                    <p>Unbreakable. Almost 3 beautiful years of love, laughter, and endless road trips to MCD. You are
-                        my
-                        forever co-pilot.</p>
-                </div>
+        <!-- Digital Gift Box Modal -->
+        <div id="gift-modal" class="modal-overlay">
+            <div class="gift-box-container" id="gift-box">
+                <div class="gift-lid"></div>
+                <div class="gift-body"></div>
+                <div class="gift-text">Tap to Open for You ❤️</div>
             </div>
         </div>
-    </section>
-    <!-- Time Since Counter -->
-    <section id="time-since" class="section">
-        <h2 class="section-title">Time Since We Met</h2>
-        <div class="glass-card">
-            <div id="time-counter" class="countdown-container">
-                <div class="time-unit"><span id="days-since">0</span>Days</div>
-                <div class="time-unit"><span id="hours-since">0</span>Hours</div>
-                <div class="time-unit"><span id="minutes-since">0</span>Mins</div>
-                <div class="time-unit"><span id="seconds-since">0</span>Secs</div>
-            </div>
-            <p style="margin-top: 1rem;">And counting... ❤️</p>
-        </div>
-    </section>
 
-    <!-- Mood Section (Moved Here) -->
-    <section class="mood-section" style="margin-top: 2rem;">
-        <h2 class="mood-title">How are you feeling?</h2>
-        <div class="mood-buttons">
-            <button class="mood-pill" data-track="music/song_romantic.mp3">🥰 Romantic</button>
-            <button class="mood-pill" data-track="music/song_dance.mp3">💃 Dance</button>
-            <button class="mood-pill" data-track="music/song_relax.mp3">🧘 Relax</button>
-            <button class="mood-pill" data-track="music/song_funny.mp3">🤪 Silly</button>
-            <button class="mood-pill" data-track="music/be_my_baby.mp3">💿 Original</button>
+        <div class="music-controls">
+            <button id="music-toggle" class="music-btn">🎵 Play Music</button>
         </div>
-        <p class="mood-hint">Tap to change the vibe 🎵</p>
-    </section>
 
-    <!-- Gallery Section 1: Her Beautiful Smile -->
-    <section id="gallery-her" class="section">
-        <h2 class="section-title">Just You 💖</h2>
-        <div class="carousel">
-            <div class="carousel-track-container">
-                <ul class="carousel-track">
-                    <li class="carousel-slide current-slide">
-                        <img src="images/her/photo_6057764420404233232_y.jpg" alt="Beautiful You">
-                    </li>
-                    <li class="carousel-slide">
-                        <img src="images/her/photo_6266835985195189117_y.jpg" alt="Beautiful You">
-                    </li>
-                    <li class="carousel-slide">
-                        <img src="images/her/photo_6266835985195189377_y.jpg" alt="Beautiful You">
-                    </li>
-                    <li class="carousel-slide">
-                        <img src="images/her/photo_6266835985195189475_y.jpg" alt="Beautiful You">
-                    </li>
-                    <li class="carousel-slide">
-                        <img src="images/her/photo_6284917093136715682_y.jpg" alt="Beautiful You">
-                    </li>
-                    <li class="carousel-slide">
-                        <img src="images/her/photo_6323191608295670785_y.jpg" alt="Beautiful You">
-                    </li>
-                </ul>
+        <!-- Left Side Theme Switcher -->
+        <div class="theme-sidebar">
+            <div class="theme-option" title="Midnight Rose (Romantic)" onclick="setTheme('midnightRose')">
+                <div class="color-dot" style="background:#1A1625; border:1px solid #B76E79;"></div>
+                <span class="theme-label">Rose 🌹</span>
             </div>
-            <button class="carousel-button carousel-button--left is-hidden">❮</button>
-            <button class="carousel-button carousel-button--right">❯</button>
-            <div class="carousel-nav">
-                <button class="carousel-indicator current-slide"></button>
-                <button class="carousel-indicator"></button>
-                <button class="carousel-indicator"></button>
-                <button class="carousel-indicator"></button>
-                <button class="carousel-indicator"></button>
-                <button class="carousel-indicator"></button>
+            <div class="theme-option" title="Forest Cabin (Earthy)" onclick="setTheme('forestCabin')">
+                <div class="color-dot" style="background:#1B211A; border:1px solid #8BAE66;"></div>
+                <span class="theme-label">Forest 🌲</span>
+            </div>
+            <div class="theme-option" title="Night Sky (Clean)" onclick="setTheme('nightSky')">
+                <div class="color-dot" style="background:#121212; border:1px solid #76ABAE;"></div>
+                <span class="theme-label">Sky 🌌</span>
             </div>
         </div>
-    </section>
-
-    <!-- Gallery Section 2: Just Us -->
-    <section id="gallery-us" class="section">
-        <h2 class="section-title">Us ❤️</h2>
-        <div class="carousel">
-            <div class="carousel-track-container">
-                <ul class="carousel-track">
-                    <li class="carousel-slide current-slide">
-                        <img src="images/memories/photo_6053161018621805032_y.jpg" alt="Us">
-                    </li>
-                    <li class="carousel-slide">
-                        <img src="images/memories/photo_6064190894069892355_y.jpg" alt="Us">
-                    </li>
-                    <li class="carousel-slide">
-                        <img src="images/memories/photo_6116313466122913617_y.jpg" alt="Us">
-                    </li>
-                    <li class="carousel-slide">
-                        <img src="images/memories/photo_6185966630098111273_y.jpg" alt="Us">
-                    </li>
-                    <li class="carousel-slide">
-                        <img src="images/memories/photo_6185966630098111274_y.jpg" alt="Us">
-                    </li>
-                    <li class="carousel-slide">
-                        <img src="images/memories/photo_6185966630098111284_y.jpg" alt="Us">
-                    </li>
-                    <li class="carousel-slide">
-                        <img src="images/memories/photo_6185966630098111285_y.jpg" alt="Us">
-                    </li>
-                    <li class="carousel-slide">
-                        <img src="images/memories/photo_6185966630098111294_y.jpg" alt="Us">
-                    </li>
-                    <li class="carousel-slide">
-                        <img src="images/memories/photo_6190365514124085966_y.jpg" alt="Us">
-                    </li>
-                    <li class="carousel-slide">
-                        <img src="images/memories/photo_6190365514124085967_y.jpg" alt="Us">
-                    </li>
-                    <li class="carousel-slide">
-                        <img src="images/memories/photo_6235316903837025474_x.jpg" alt="Us">
-                    </li>
-                    <li class="carousel-slide">
-                        <img src="images/memories/photo_6266835985195189396_y.jpg" alt="Us">
-                    </li>
-                    <li class="carousel-slide">
-                        <img src="images/memories/photo_uploaded_1.jpg" alt="Us">
-                    </li>
-                </ul>
-            </div>
-            <button class="carousel-button carousel-button--left is-hidden">❮</button>
-            <button class="carousel-button carousel-button--right">❯</button>
-            <div class="carousel-nav">
-                <button class="carousel-indicator current-slide"></button>
-                <button class="carousel-indicator"></button>
-                <button class="carousel-indicator"></button>
-                <button class="carousel-indicator"></button>
-                <button class="carousel-indicator"></button>
-                <button class="carousel-indicator"></button>
-                <button class="carousel-indicator"></button>
-                <button class="carousel-indicator"></button>
-                <button class="carousel-indicator"></button>
-                <button class="carousel-indicator"></button>
-                <button class="carousel-indicator"></button>
-                <button class="carousel-indicator"></button>
-                <button class="carousel-indicator"></button>
-            </div>
-        </div>
-    </section>
-
-    <!-- Gallery Section 3: Food -->
-    <section id="gallery-food" class="section">
-        <h2 class="section-title">Foodie Adventures 🍔</h2>
-        <div class="carousel">
-            <div class="carousel-track-container">
-                <ul class="carousel-track">
-                    <li class="carousel-slide current-slide">
-                        <img src="images/food/photo_6102940239338261017_y.jpg" alt="Yum">
-                    </li>
-                    <li class="carousel-slide">
-                        <img src="images/food/photo_6102940239338261042_y.jpg" alt="Yum">
-                    </li>
-                    <li class="carousel-slide">
-                        <img src="images/food/photo_6165495982737965511_y.jpg" alt="Yum">
-                    </li>
-                    <li class="carousel-slide">
-                        <img src="images/food/photo_6188122029370838039_y.jpg" alt="Yum">
-                    </li>
-                    <li class="carousel-slide">
-                        <img src="images/food/photo_6266835985195189103_y.jpg" alt="Yum">
-                    </li>
-                    <li class="carousel-slide">
-                        <img src="images/food/photo_6266835985195189191_y.jpg" alt="Yum">
-                    </li>
-                    <li class="carousel-slide">
-                        <img src="images/food/photo_6266835985195189209_y.jpg" alt="Yum">
-                    </li>
-                    <li class="carousel-slide">
-                        <img src="images/food/photo_6325608807299923985_y.jpg" alt="Yum">
-                    </li>
-                </ul>
-            </div>
-            <button class="carousel-button carousel-button--left is-hidden">❮</button>
-            <button class="carousel-button carousel-button--right">❯</button>
-            <div class="carousel-nav">
-                <button class="carousel-indicator current-slide"></button>
-                <button class="carousel-indicator"></button>
-                <button class="carousel-indicator"></button>
-                <button class="carousel-indicator"></button>
-                <button class="carousel-indicator"></button>
-                <button class="carousel-indicator"></button>
-                <button class="carousel-indicator"></button>
-                <button class="carousel-indicator"></button>
-            </div>
-        </div>
-    </section>
-
-    <section id="reasons" class="section">
-        <div class="glass-card">
-            <h2 class="section-title">Why I Love You</h2>
-            <div id="reason-display" class="reason-text">Click the button to see why! ❤️</div>
-            <button id="reason-btn" class="btn">Tell Me Why</button>
-        </div>
-    </section>
-
-    <!-- Removed old Letter section, replaced by Swipe Letter above -->
-
-    <!-- A-Z Love Grid -->
-    <section id="az-love" class="section">
-        <h2 class="section-title">A-Z Reasons I Love You</h2>
-        <div class="az-grid" id="az-container">
-            <!-- JS will inject A-Z items here -->
-        </div>
-        <div id="az-display" class="glass-card hidden" style="margin-top: 2rem;">
-            <h3 id="az-letter" style="color: var(--primary-color); font-size: 3rem;">A</h3>
-            <p id="az-reason" style="font-size: 1.5rem;">is for...</p>
-        </div>
-    </section>
-
-    <!-- Swipe Letter Section -->
-    <section id="letter" class="section">
-        <h2 class="section-title">A Letter for You</h2>
-        <div class="envelope-container" id="envelope">
-            <div class="envelope-flap"></div>
-            <div class="envelope-body">
-                <div class="swipe-hint">Swipe Up to Open ⬆️</div>
-            </div>
-            <div class="letter-content" id="swipe-letter">
-                <div class="glass-card letter-card">
-                    <h2 class="section-title">To My Girl</h2>
-                    <p class="letter-text">
-                        "Happy Birthday! I can't believe it's been almost 3 years already. You make every day brighter
-                        and
-                        every moment sweeter.
-                        Here's to you, to us, and to many more birthdays together. I love you!"
-                    </p>
-                    <button id="confetti-btn" class="btn">Send Love ❤️</button>
-                </div>
-            </div>
-        </div>
-    </section>
+        <audio id="bg-music" loop autoplay>
+            <source src="music/be_my_baby.mp3" type="audio/mpeg">
+            Your browser does not support the audio element.
+        </audio>
 
 
 
-    <!-- Love Compass -->
-    <!-- Floating Lanterns -->
-    <section id="lanterns-section" class="section">
-        <h2 class="section-title">Light a Lantern 🏮</h2>
-        <div class="glass-card compass-card"
-            style="background: linear-gradient(to bottom, #0f0c29, #302b63, #24243e); overflow: visible; min-height: 400px; position: relative;">
-            <p style="margin-bottom: 1rem; color: #FFF; z-index: 10; position: relative;">Make a wish and let it
-                float... ✨</p>
-
-            <div id="lantern-sky"
-                style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; overflow: hidden; border-radius: 15px;">
-                <!-- JS will inject lanterns here -->
-            </div>
-
-            <button id="release-lantern-btn" class="btn"
-                style="z-index: 10; position: relative; margin-top: auto;">Release Lantern 🧡</button>
-        </div>
-    </section>
-
-    <!-- Booking Section -->
-    <!-- Quiz Section -->
-    <section id="quiz" class="section">
-        <h2 class="section-title">How well do you know me? 🤔</h2>
-        <div class="glass-card">
-            <div id="quiz-container">
-                <div class="question-box">
-                    <p class="question">1. Where was our first date? 🍟</p>
-                    <div class="options">
-                        <button class="quiz-btn" onclick="checkAnswer(this, true)">Mantri</button>
-                        <button class="quiz-btn" onclick="checkAnswer(this, false)">McDonald's</button>
-                        <button class="quiz-btn" onclick="checkAnswer(this, false)">Hira</button>
+        <header class="hero">
+            <div class="glass-card">
+                <h1 class="title">Happy Birthday!</h1>
+                <p class="subtitle">Celebrating almost 3 beautiful years together</p>
+                <div id="countdown" class="countdown">
+                    <div class="time-unit">
+                        <span id="days">00</span>
+                        <label>Days</label>
+                    </div>
+                    <div class="time-unit">
+                        <span id="hours">00</span>
+                        <label>Hours</label>
+                    </div>
+                    <div class="time-unit">
+                        <span id="minutes">00</span>
+                        <label>Minutes</label>
+                    </div>
+                    <div class="time-unit">
+                        <span id="seconds">00</span>
+                        <label>Seconds</label>
                     </div>
                 </div>
-                <div class="question-box hidden">
-                    <p class="question">2. What is my favorite color? 🎨</p>
-                    <div class="options">
-                        <button class="quiz-btn" onclick="checkAnswer(this, true)">Blue</button>
-                        <button class="quiz-btn" onclick="checkAnswer(this, false)">Black</button>
-                        <button class="quiz-btn" onclick="checkAnswer(this, false)">Red</button>
+                <p class="date-target">January 3rd</p>
+            </div>
+        </header>
+
+        <section id="timeline" class="section">
+            <h2 class="section-title">Our Journey</h2>
+            <div class="timeline-container">
+                <div class="timeline-item left">
+                    <div class="content">
+                        <h3>Year 1</h3>
+                        <p>Where it all began. Our first date in D block terrace, shy smiles over our first kiss in hira
+                            bathroom, and
+                            finding our favorite
+                            spot (staircase 😉) .</p>
                     </div>
                 </div>
-                <div class="question-box hidden">
-                    <p class="question">3. What's the first thing you like about me? 🙈</p>
-                    <div class="options">
-                        <button class="quiz-btn" onclick="checkAnswer(this, false)">My aura</button>
-                        <button class="quiz-btn" onclick="checkAnswer(this, false)">my eyes</button>
-                        <button class="quiz-btn" onclick="checkAnswer(this, true)">my name</button>
+                <div class="timeline-item right">
+                    <div class="content">
+                        <h3>Year 2</h3>
+                        <p>Growing closer. Long drives in the MG Hector, discovering new places like sober social and
+                            gst
+                            food street, and Mani's Dum Biryani
+                            feasts, MCD suprises, Bask and more and more.</p>
                     </div>
                 </div>
-                <div id="quiz-result" class="hidden">
-                    <h3>Yay! You know me so well! ❤️</h3>
-                    <p>You get a special reward!</p>
+                <div class="timeline-item left">
+                    <div class="content">
+                        <h3>Almost Year 3</h3>
+                        <p>Unbreakable. Almost 3 beautiful years of love, laughter, and endless road trips to MCD. You
+                            are
+                            my
+                            forever co-pilot.</p>
+                    </div>
                 </div>
             </div>
-        </div>
-    </section>
-
-    <!-- Booking Section -->
-    <section id="booking-section" class="section">
-        <div class="glass-card booking-card">
-            <h2 class="section-title" style="margin-bottom: 0.5rem;">💌 Reservation for Two</h2>
-            <p class="subtitle">I'm asking you out. Say yes? 💍</p>
-
-            <div class="booking-form">
-                <div class="form-group">
-                    <label>Date 📅</label>
-                    <input type="date" name="date" id="date-picker" class="date-input" required>
+        </section>
+        <!-- Time Since Counter -->
+        <section id="time-since" class="section">
+            <h2 class="section-title">Time Since We Met</h2>
+            <div class="glass-card">
+                <div id="time-counter" class="countdown-container">
+                    <div class="time-unit"><span id="days-since">0</span>Days</div>
+                    <div class="time-unit"><span id="hours-since">0</span>Hours</div>
+                    <div class="time-unit"><span id="minutes-since">0</span>Mins</div>
+                    <div class="time-unit"><span id="seconds-since">0</span>Secs</div>
                 </div>
-
-                <div class="form-group">
-                    <label>Time ⏰</label>
-                    <input type="time" name="time" id="time-picker" class="date-input" required>
-                </div>
-
-                <div class="form-group">
-                    <label>Vibe</label>
-                    <select name="vibe" id="date-type" class="date-input">
-                        <option value="Dinner Date 🍝">Romantic Dinner 🍝</option>
-                        <option value="Movie Night 🎬">Movie Night 🎬</option>
-                        <option value="Long Drive 🚗">Long Drive 🚗</option>
-                        <option value="Surprise Me 🎁">Surprise Me! 🎁</option>
-                    </select>
-                </div>
-
-                <div class="form-group">
-                    <label>Special Requests</label>
-                    <input type="text" name="note" id="date-idea" class="text-input"
-                        placeholder="Any specific cravings?">
-                </div>
-
-                <button id="book-btn" class="btn full-width">Confirm Booking ✅</button>
+                <p style="margin-top: 1rem;">And counting... ❤️</p>
             </div>
+        </section>
 
-            <div id="booking-confirmation" class="hidden">
-                <h3 class="confirmation-text">Request Sent! 📨</h3>
-                <p>Check your email sent box! I'll reply ASAP. ❤️</p>
+        <!-- Mood Section (Moved Here) -->
+        <section class="mood-section" style="margin-top: 2rem;">
+            <h2 class="mood-title">How are you feeling?</h2>
+            <div class="mood-buttons">
+                <button class="mood-pill" data-track="music/song_romantic.mp3">🥰 Romantic</button>
+                <button class="mood-pill" data-track="music/song_dance.mp3">💃 Dance</button>
+                <button class="mood-pill" data-track="music/song_relax.mp3">🧘 Relax</button>
+                <button class="mood-pill" data-track="music/song_funny.mp3">🤪 Silly</button>
+                <button class="mood-pill" data-track="music/be_my_baby.mp3">💿 Original</button>
             </div>
-        </div>
-    </section>
+            <p class="mood-hint">Tap to change the vibe 🎵</p>
+        </section>
 
-    </section>
-
-    <section id="contact" class="section">
-        <div class="glass-card" style="padding: 2rem;">
-            <h2 class="section-title" style="font-size: 2.5rem; margin-bottom: 1rem;">Contact Your Boyfriend</h2>
-            <div class="contact-details">
-                <p style="font-size: 1.2rem; margin: 0.5rem 0;">📞 <a href="tel:9500036172"
-                        style="color: inherit; text-decoration: none;">9500036172</a></p>
-                <p style="font-size: 1.2rem; margin: 0.5rem 0;">📧 <a href="mailto:zeeshan.baig.1323@gmail.com"
-                        style="color: inherit; text-decoration: none;">zeeshan.baig.1323@gmail.com</a></p>
-                <p style="font-size: 1.rem; margin-top: 1rem; opacity: 0.8;">(Available 24/7 for you ❤️)</p>
+        <!-- Gallery Section 1: Her Beautiful Smile -->
+        <section id="gallery-her" class="section">
+            <h2 class="section-title">Just You 💖</h2>
+            <div class="carousel">
+                <div class="carousel-track-container">
+                    <ul class="carousel-track">
+                        <li class="carousel-slide current-slide">
+                            <img src="images/her/photo_6057764420404233232_y.jpg" alt="Beautiful You">
+                        </li>
+                        <li class="carousel-slide">
+                            <img src="images/her/photo_6266835985195189117_y.jpg" alt="Beautiful You">
+                        </li>
+                        <li class="carousel-slide">
+                            <img src="images/her/photo_6266835985195189377_y.jpg" alt="Beautiful You">
+                        </li>
+                        <li class="carousel-slide">
+                            <img src="images/her/photo_6266835985195189475_y.jpg" alt="Beautiful You">
+                        </li>
+                        <li class="carousel-slide">
+                            <img src="images/her/photo_6284917093136715682_y.jpg" alt="Beautiful You">
+                        </li>
+                        <li class="carousel-slide">
+                            <img src="images/her/photo_6323191608295670785_y.jpg" alt="Beautiful You">
+                        </li>
+                    </ul>
+                </div>
+                <button class="carousel-button carousel-button--left is-hidden">❮</button>
+                <button class="carousel-button carousel-button--right">❯</button>
+                <div class="carousel-nav">
+                    <button class="carousel-indicator current-slide"></button>
+                    <button class="carousel-indicator"></button>
+                    <button class="carousel-indicator"></button>
+                    <button class="carousel-indicator"></button>
+                    <button class="carousel-indicator"></button>
+                    <button class="carousel-indicator"></button>
+                </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <footer>
-        <p>Made with ❤️ for you</p>
-    </footer>
+        <!-- Gallery Section 2: Just Us -->
+        <section id="gallery-us" class="section">
+            <h2 class="section-title">Us ❤️</h2>
+            <div class="carousel">
+                <div class="carousel-track-container">
+                    <ul class="carousel-track">
+                        <li class="carousel-slide current-slide">
+                            <img src="images/memories/photo_6053161018621805032_y.jpg" alt="Us">
+                        </li>
+                        <li class="carousel-slide">
+                            <img src="images/memories/photo_6064190894069892355_y.jpg" alt="Us">
+                        </li>
+                        <li class="carousel-slide">
+                            <img src="images/memories/photo_6116313466122913617_y.jpg" alt="Us">
+                        </li>
+                        <li class="carousel-slide">
+                            <img src="images/memories/photo_6185966630098111273_y.jpg" alt="Us">
+                        </li>
+                        <li class="carousel-slide">
+                            <img src="images/memories/photo_6185966630098111274_y.jpg" alt="Us">
+                        </li>
+                        <li class="carousel-slide">
+                            <img src="images/memories/photo_6185966630098111284_y.jpg" alt="Us">
+                        </li>
+                        <li class="carousel-slide">
+                            <img src="images/memories/photo_6185966630098111285_y.jpg" alt="Us">
+                        </li>
+                        <li class="carousel-slide">
+                            <img src="images/memories/photo_6185966630098111294_y.jpg" alt="Us">
+                        </li>
+                        <li class="carousel-slide">
+                            <img src="images/memories/photo_6190365514124085966_y.jpg" alt="Us">
+                        </li>
+                        <li class="carousel-slide">
+                            <img src="images/memories/photo_6190365514124085967_y.jpg" alt="Us">
+                        </li>
+                        <li class="carousel-slide">
+                            <img src="images/memories/photo_6235316903837025474_x.jpg" alt="Us">
+                        </li>
+                        <li class="carousel-slide">
+                            <img src="images/memories/photo_6266835985195189396_y.jpg" alt="Us">
+                        </li>
+                        <li class="carousel-slide">
+                            <img src="images/memories/photo_uploaded_1.jpg" alt="Us">
+                        </li>
+                    </ul>
+                </div>
+                <button class="carousel-button carousel-button--left is-hidden">❮</button>
+                <button class="carousel-button carousel-button--right">❯</button>
+                <div class="carousel-nav">
+                    <button class="carousel-indicator current-slide"></button>
+                    <button class="carousel-indicator"></button>
+                    <button class="carousel-indicator"></button>
+                    <button class="carousel-indicator"></button>
+                    <button class="carousel-indicator"></button>
+                    <button class="carousel-indicator"></button>
+                    <button class="carousel-indicator"></button>
+                    <button class="carousel-indicator"></button>
+                    <button class="carousel-indicator"></button>
+                    <button class="carousel-indicator"></button>
+                    <button class="carousel-indicator"></button>
+                    <button class="carousel-indicator"></button>
+                    <button class="carousel-indicator"></button>
+                </div>
+            </div>
+        </section>
 
+        <!-- Gallery Section 3: Food -->
+        <section id="gallery-food" class="section">
+            <h2 class="section-title">Foodie Adventures 🍔</h2>
+            <div class="carousel">
+                <div class="carousel-track-container">
+                    <ul class="carousel-track">
+                        <li class="carousel-slide current-slide">
+                            <img src="images/food/photo_6102940239338261017_y.jpg" alt="Yum">
+                        </li>
+                        <li class="carousel-slide">
+                            <img src="images/food/photo_6102940239338261042_y.jpg" alt="Yum">
+                        </li>
+                        <li class="carousel-slide">
+                            <img src="images/food/photo_6165495982737965511_y.jpg" alt="Yum">
+                        </li>
+                        <li class="carousel-slide">
+                            <img src="images/food/photo_6188122029370838039_y.jpg" alt="Yum">
+                        </li>
+                        <li class="carousel-slide">
+                            <img src="images/food/photo_6266835985195189103_y.jpg" alt="Yum">
+                        </li>
+                        <li class="carousel-slide">
+                            <img src="images/food/photo_6266835985195189191_y.jpg" alt="Yum">
+                        </li>
+                        <li class="carousel-slide">
+                            <img src="images/food/photo_6266835985195189209_y.jpg" alt="Yum">
+                        </li>
+                        <li class="carousel-slide">
+                            <img src="images/food/photo_6325608807299923985_y.jpg" alt="Yum">
+                        </li>
+                    </ul>
+                </div>
+                <button class="carousel-button carousel-button--left is-hidden">❮</button>
+                <button class="carousel-button carousel-button--right">❯</button>
+                <div class="carousel-nav">
+                    <button class="carousel-indicator current-slide"></button>
+                    <button class="carousel-indicator"></button>
+                    <button class="carousel-indicator"></button>
+                    <button class="carousel-indicator"></button>
+                    <button class="carousel-indicator"></button>
+                    <button class="carousel-indicator"></button>
+                    <button class="carousel-indicator"></button>
+                    <button class="carousel-indicator"></button>
+                </div>
+            </div>
+        </section>
+
+        <section id="reasons" class="section">
+            <div class="glass-card">
+                <h2 class="section-title">Why I Love You</h2>
+                <div id="reason-display" class="reason-text">Click the button to see why! ❤️</div>
+                <button id="reason-btn" class="btn">Tell Me Why</button>
+            </div>
+        </section>
+
+        <!-- Removed old Letter section, replaced by Swipe Letter above -->
+
+        <!-- A-Z Love Grid -->
+        <section id="az-love" class="section">
+            <h2 class="section-title">A-Z Reasons I Love You</h2>
+            <div class="az-grid" id="az-container">
+                <!-- JS will inject A-Z items here -->
+            </div>
+            <div id="az-display" class="glass-card hidden" style="margin-top: 2rem;">
+                <h3 id="az-letter" style="color: var(--primary-color); font-size: 3rem;">A</h3>
+                <p id="az-reason" style="font-size: 1.5rem;">is for...</p>
+            </div>
+        </section>
+
+        <!-- Swipe Letter Section -->
+        <section id="letter" class="section">
+            <h2 class="section-title">A Letter for You</h2>
+            <div class="envelope-container" id="envelope">
+                <div class="envelope-flap"></div>
+                <div class="envelope-body">
+                    <div class="swipe-hint">Swipe Up to Open ⬆️</div>
+                </div>
+                <div class="letter-content" id="swipe-letter">
+                    <div class="glass-card letter-card">
+                        <h2 class="section-title">To My Girl</h2>
+                        <p class="letter-text">
+                            "Happy Birthday! I can't believe it's been almost 3 years already. You make every day
+                            brighter
+                            and
+                            every moment sweeter.
+                            Here's to you, to us, and to many more birthdays together. I love you!"
+                        </p>
+                        <button id="confetti-btn" class="btn">Send Love ❤️</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+
+        <!-- Love Compass -->
+        <!-- Floating Lanterns -->
+        <section id="lanterns-section" class="section">
+            <h2 class="section-title">Light a Lantern 🏮</h2>
+            <div class="glass-card compass-card"
+                style="background: linear-gradient(to bottom, #0f0c29, #302b63, #24243e); overflow: visible; min-height: 400px; position: relative;">
+                <p style="margin-bottom: 1rem; color: #FFF; z-index: 10; position: relative;">Make a wish and let it
+                    float... ✨</p>
+
+                <div id="lantern-sky"
+                    style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; overflow: hidden; border-radius: 15px;">
+                    <!-- JS will inject lanterns here -->
+                </div>
+
+                <button id="release-lantern-btn" class="btn"
+                    style="z-index: 10; position: relative; margin-top: auto;">Release Lantern 🧡</button>
+            </div>
+        </section>
+
+        <!-- Booking Section -->
+        <!-- Quiz Section -->
+        <section id="quiz" class="section">
+            <h2 class="section-title">How well do you know me? 🤔</h2>
+            <div class="glass-card">
+                <div id="quiz-container">
+                    <div class="question-box">
+                        <p class="question">1. Where was our first date? 🍟</p>
+                        <div class="options">
+                            <button class="quiz-btn" onclick="checkAnswer(this, true)">Mantri</button>
+                            <button class="quiz-btn" onclick="checkAnswer(this, false)">McDonald's</button>
+                            <button class="quiz-btn" onclick="checkAnswer(this, false)">Hira</button>
+                        </div>
+                    </div>
+                    <div class="question-box hidden">
+                        <p class="question">2. What is my favorite color? 🎨</p>
+                        <div class="options">
+                            <button class="quiz-btn" onclick="checkAnswer(this, true)">Blue</button>
+                            <button class="quiz-btn" onclick="checkAnswer(this, false)">Black</button>
+                            <button class="quiz-btn" onclick="checkAnswer(this, false)">Red</button>
+                        </div>
+                    </div>
+                    <div class="question-box hidden">
+                        <p class="question">3. What's the first thing you like about me? 🙈</p>
+                        <div class="options">
+                            <button class="quiz-btn" onclick="checkAnswer(this, false)">My aura</button>
+                            <button class="quiz-btn" onclick="checkAnswer(this, false)">my eyes</button>
+                            <button class="quiz-btn" onclick="checkAnswer(this, true)">my name</button>
+                        </div>
+                    </div>
+                    <div id="quiz-result" class="hidden">
+                        <h3>Yay! You know me so well! ❤️</h3>
+                        <p>You get a special reward!</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Booking Section -->
+        <section id="booking-section" class="section">
+            <div class="glass-card booking-card">
+                <h2 class="section-title" style="margin-bottom: 0.5rem;">💌 Reservation for Two</h2>
+                <p class="subtitle">I'm asking you out. Say yes? 💍</p>
+
+                <div class="booking-form">
+                    <div class="form-group">
+                        <label>Date 📅</label>
+                        <input type="date" name="date" id="date-picker" class="date-input" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Time ⏰</label>
+                        <input type="time" name="time" id="time-picker" class="date-input" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Vibe</label>
+                        <select name="vibe" id="date-type" class="date-input">
+                            <option value="Dinner Date 🍝">Romantic Dinner 🍝</option>
+                            <option value="Movie Night 🎬">Movie Night 🎬</option>
+                            <option value="Long Drive 🚗">Long Drive 🚗</option>
+                            <option value="Surprise Me 🎁">Surprise Me! 🎁</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Special Requests</label>
+                        <input type="text" name="note" id="date-idea" class="text-input"
+                            placeholder="Any specific cravings?">
+                    </div>
+
+                    <button id="book-btn" class="btn full-width">Confirm Booking ✅</button>
+                </div>
+
+                <div id="booking-confirmation" class="hidden">
+                    <h3 class="confirmation-text">Request Sent! 📨</h3>
+                    <p>Check your email sent box! I'll reply ASAP. ❤️</p>
+                </div>
+            </div>
+        </section>
+
+        </section>
+
+        <section id="contact" class="section">
+            <div class="glass-card" style="padding: 2rem;">
+                <h2 class="section-title" style="font-size: 2.5rem; margin-bottom: 1rem;">Contact Your Boyfriend</h2>
+                <div class="contact-details">
+                    <p style="font-size: 1.2rem; margin: 0.5rem 0;">📞 <a href="tel:9500036172"
+                            style="color: inherit; text-decoration: none;">9500036172</a></p>
+                    <p style="font-size: 1.2rem; margin: 0.5rem 0;">📧 <a href="mailto:zeeshan.baig.1323@gmail.com"
+                            style="color: inherit; text-decoration: none;">zeeshan.baig.1323@gmail.com</a></p>
+                    <p style="font-size: 1.rem; margin-top: 1rem; opacity: 0.8;">(Available 24/7 for you ❤️)</p>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <p>Made with ❤️ for you</p>
+        </footer>
+
+    </div><!-- End of main.content -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/themes/dark.css">
     <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>

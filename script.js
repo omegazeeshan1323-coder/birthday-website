@@ -1,3 +1,83 @@
+// 🔒 Authentication Logic
+const loginOverlay = document.getElementById('login-overlay');
+const loginBtn = document.getElementById('login-btn');
+const loginMsg = document.getElementById('login-msg');
+const mainContent = document.querySelector('.main-content');
+
+// Lock body initially
+document.body.classList.add('locked');
+
+if (loginBtn) {
+    loginBtn.addEventListener('click', handleLogin);
+}
+
+// Allow Enter key
+document.addEventListener('keypress', (e) => {
+    if (e.key === 'Enter' && !loginOverlay.classList.contains('hidden-fade')) {
+        handleLogin();
+    }
+});
+
+function handleLogin() {
+    const id = document.getElementById('login-id').value.trim().toLowerCase();
+    const pass = document.getElementById('login-pass').value.trim().toLowerCase();
+
+    // Check Credentials
+    if (id === 'zahira' && pass === 'zahira') {
+        // Success
+        loginMsg.innerText = "Welcome, my love... ❤️";
+        loginMsg.style.color = "#4caf50"; // Green
+        loginMsg.style.opacity = 1;
+
+        setTimeout(() => {
+            loginOverlay.classList.add('hidden-fade');
+            document.body.classList.remove('locked');
+
+            // Try to play music automatically after interaction
+            const music = document.getElementById('bg-music');
+            if (music) {
+                music.play().catch(e => console.log("Auto-play blocked, waiting for interaction"));
+                const musicBtn = document.getElementById('music-toggle');
+                if (musicBtn) musicBtn.innerText = '⏸️ Pause Music';
+            }
+
+            confetti({
+                particleCount: 100,
+                spread: 70,
+                origin: { y: 0.6 }
+            });
+        }, 1000);
+    } else {
+        // Failure
+        loginMsg.innerText = "Oops! Wrong details 🙈 Try again!";
+        loginMsg.style.color = "#ff4444";
+        loginMsg.style.opacity = 1;
+        vibrate(200);
+
+        // Shake animation
+        const card = document.querySelector('.login-card');
+        card.style.animation = 'none';
+        card.offsetHeight; /* trigger reflow */
+        card.style.animation = 'shake 0.5s';
+        setTimeout(() => {
+            card.style.animation = 'float 6s ease-in-out infinite';
+        }, 500);
+    }
+}
+
+// Add Shake Animation Keyframes via JS if not in CSS
+const styleSheet = document.createElement("style");
+styleSheet.innerText = `
+@keyframes shake {
+  0% { transform: translateX(0); }
+  25% { transform: translateX(-10px); }
+  50% { transform: translateX(10px); }
+  75% { transform: translateX(-10px); }
+  100% { transform: translateX(0); }
+}`;
+document.head.appendChild(styleSheet);
+
+
 // Countdown Logic
 const targetDate = new Date('January 3, 2026 00:00:00').getTime(); // Setting to next Jan 3rd relative to now (assuming 2026 based on prompt "upcoming")
 // Note: Prompt said "3rd Jan". Assuming upcoming Jan 3rd.
