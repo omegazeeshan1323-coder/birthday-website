@@ -546,7 +546,10 @@ footer {
     display: none;
     /* JS will toggle this */
     justify-content: center;
-    align-items: center;
+    align-items: flex-start;
+    /* Was center */
+    padding-top: 20%;
+    /* Push down a bit from very top */
     z-index: 10000;
 }
 
@@ -1302,7 +1305,9 @@ body:not(.locked) .main-content {
         /* Float way up */
         opacity: 0;
     }
-}/* Password Protection Overlay */
+}
+
+/* Password Protection Overlay */
 #password-screen {
     position: fixed;
     top: 0;
