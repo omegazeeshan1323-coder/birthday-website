@@ -18,12 +18,18 @@ document.addEventListener('keypress', (e) => {
     }
 });
 
+// Prevent multiple triggers
+let isLoggingIn = false;
+
 function handleLogin() {
+    if (isLoggingIn) return;
+
     // const id = document.getElementById('login-id').value.trim().toLowerCase();
     const pass = document.getElementById('login-pass').value.trim().toLowerCase();
 
     // Check Credentials
     if (pass === 'zahira') {
+        isLoggingIn = true; // Lock
         // Success
         loginMsg.innerText = "Welcome, my love... ❤️";
         loginMsg.style.color = "#4caf50"; // Green
@@ -53,6 +59,7 @@ function handleLogin() {
         }, 1000);
     } else {
         // Failure
+        isLoggingIn = false; // key
         loginMsg.innerText = "Oops! Wrong details 🙈 Try again!";
         loginMsg.style.color = "#ff4444";
         loginMsg.style.opacity = 1;
