@@ -46,6 +46,10 @@ function handleLogin() {
                 spread: 70,
                 origin: { y: 0.6 }
             });
+
+            // Show Gift Box Trigger (Moved from auto-load)
+            const giftModal = document.getElementById('gift-modal');
+            if (giftModal) giftModal.style.display = 'flex';
         }, 1000);
     } else {
         // Failure
@@ -495,9 +499,9 @@ const giftModal = document.getElementById('gift-modal');
 const giftBox = document.getElementById('gift-box');
 
 // Show gift after 1s
-setTimeout(() => {
-    if (giftModal) giftModal.style.display = 'flex';
-}, 1000);
+// setTimeout(() => {
+//     if (giftModal) giftModal.style.display = 'flex';
+// }, 1000);
 
 if (giftBox) {
     giftBox.addEventListener('click', () => {
